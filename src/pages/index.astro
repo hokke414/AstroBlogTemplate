@@ -1,0 +1,47 @@
+---
+export const prerender = false;
+
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+Astro.response.headers.set(
+  'Cache-Control',
+  'public, s-maxage=1800, stale-while-revalidate=86400',
+);
+import Hero from '../components/home/Hero.astro';
+import FeaturedProjects from '../components/home/FeaturedProjects.astro';
+import RecentWriting from '../components/home/RecentWriting.astro';
+import ActivitiesPreview from '../components/home/ActivitiesPreview.astro';
+import Skills from '../components/home/Skills.astro';
+import SocialLinks from '../components/SocialLinks.astro';
+import { site } from '../site.config';
+---
+
+<BaseLayout title={site.name}>
+  <Hero />
+  <FeaturedProjects />
+  <RecentWriting />
+  <ActivitiesPreview />
+  <Skills />
+
+  <section class="contact-section" aria-labelledby="contact-title">
+    <div class="container">
+      <h2 id="contact-title" class="section-title">Contact</h2>
+      <p class="contact-desc">お気軽にご連絡ください。お仕事のご依頼・技術的な質問・コラボレーションのご提案など何でも歓迎です。</p>
+      <SocialLinks />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .contact-section {
+    padding: 3.5rem 0;
+  }
+
+  .contact-desc {
+    color: var(--fg-muted);
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+    max-width: 540px;
+    line-height: 1.7;
+  }
+</style>

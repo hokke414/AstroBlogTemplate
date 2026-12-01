@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+// Notion フォームの公開 URL に置き換えてください。
+// Notion ページ右上「⋯」→「公開」→「フォームとして公開」で URL を取得できます。
+const notionFormSrc = 'https://your-workspace.notion.site/your-form-id';
+---
+
+<BaseLayout
+  title="Contact"
+  description="お問い合わせはこちらのフォームからどうぞ。"
+>
+  <div class="page-wrap">
+    <div class="container">
+      <div class="page-header">
+        <h1>Contact</h1>
+        <p>お気軽にご連絡ください。</p>
+      </div>
+
+      <section class="form-section" aria-labelledby="form-title">
+        <h2 id="form-title" class="sr-only">お問い合わせフォーム</h2>
+        <iframe
+          class="notion-form"
+          src={notionFormSrc}
+          title="お問い合わせフォーム"
+          width="100%"
+          height="600"
+          frameborder="0"
+          allowfullscreen
+        ></iframe>
+      </section>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .form-section {
+    position: relative;
+    z-index: 1;
+    padding-bottom: 4rem;
+  }
+
+  .notion-form {
+    display: block;
+    width: 100%;
+    height: 600px;
+    border: 0;
+    border-radius: var(--radius);
+    background: var(--canvas);
+  }
+</style>

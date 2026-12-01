@@ -1,0 +1,30 @@
+---
+import { render } from 'astro:content';
+import ActivityLayout from '../../layouts/ActivityLayout.astro';
+import { getAllActivities } from '../../utils/content';
+
+export async function getStaticPaths() {
+  const activities = await getAllActivities();
+  return activities.map((activity) => ({
+    params: { slug: activity.slug },
+    props: { activity },
+  }));
+}
+
+const { activity } = Astro.props;
+const { Content } = await render(activity.entry);
+---
+
+<ActivityLayout
+  title={activity.data.title}
+  description={activity.data.description}
+  date={activity.data.date}
+  endDate={activity.data.endDate}
+  type={activity.data.type}
+  organization={activity.data.organization}
+  role={activity.data.role}
+  links={activity.data.links}
+  image={activity.data.image}
+>
+  <Content />
+</ActivityLayout>
