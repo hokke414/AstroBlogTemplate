@@ -1,0 +1,35 @@
+---
+import { site, socials } from '../site.config';
+
+const sameAs = socials
+  .filter((s) => !s.url.startsWith('mailto:'))
+  .map((s) => s.url);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person',
+      '@id': `${site.url}/#person`,
+      name: site.author,
+      alternateName: site.handle,
+      url: site.url,
+      image: `${site.url}${site.ogImage}`,
+      jobTitle: site.jobTitle,
+      description: site.authorDescription,
+      sameAs,
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${site.url}/#website`,
+      url: site.url,
+      name: site.name,
+      inLanguage: 'ja',
+      author: { '@id': `${site.url}/#person` },
+      publisher: { '@id': `${site.url}/#person` },
+    },
+  ],
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} is:inline />
