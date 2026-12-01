@@ -1,0 +1,29 @@
+{
+  "name": "astro-portfolio-template",
+  "type": "module",
+  "version": "0.1.0",
+  "description": "Astro 製のポートフォリオ兼技術ブログテンプレート",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "check:notion": "node scripts/check-notion.mjs"
+  },
+  "dependencies": {
+    "@astrojs/rss": "^4.0.18",
+    "@astrojs/sitemap": "^3.7.3",
+    "@astrojs/vercel": "^10.0.8",
+    "@vercel/analytics": "^2.0.1",
+    "@vercel/speed-insights": "^2.0.0",
+    "astro": "^6.3.3"
+  },
+  "devDependencies": {
+    "@astro-notion/loader": "2.0.0-beta.3",
+    "@astrojs/check": "^0.9.9",
+    "typescript": "^6.0.3"
+  }
+}
