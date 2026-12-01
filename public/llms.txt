@@ -1,0 +1,22 @@
+# My Portfolio
+
+> このファイルはテンプレート用のプレースホルダーです。サイト名・URL・説明を自分の情報に置き換えてください。
+
+## Profile
+
+- [About](https://example.com/about): プロフィール、興味分野、スキル、将来目標
+- [Resume](https://example.com/resume): 学歴・所属団体・経歴のタイムライン
+
+## Writing
+
+- [Blog](https://example.com/blog): 技術記事一覧（自サイト・Zenn・note の記事を集約）
+- [RSS Feed](https://example.com/rss.xml)
+
+## Projects & Activities
+
+- [Projects](https://example.com/projects): 個人開発プロダクト一覧
+- [Activities](https://example.com/activities): コミュニティ活動・イベント参加履歴
+
+## Contact
+
+- [Contact](https://example.com/contact): 問い合わせフォーム
